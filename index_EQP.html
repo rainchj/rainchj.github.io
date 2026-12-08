@@ -171,6 +171,12 @@
       border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
+    .badge-cyan {
+      background: rgba(6, 182, 212, 0.12);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
     /* Glass Cards */
     .glass-card {
       background: var(--bg-card);
@@ -231,11 +237,6 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-    }
-
-    .highlight-item:nth-child(4),
-    .highlight-item:nth-child(5) {
-      grid-column: span 3;
     }
 
     .highlight-icon-box {
@@ -509,6 +510,237 @@
     }
 
     /* ==========================================================================
+       Batch Backtesting System Section
+       ========================================================================== */
+    .batch-section {
+      padding: 80px 0;
+      border-top: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.06) 0%, transparent 65%);
+    }
+
+    .indicator-panel {
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      margin-bottom: 28px;
+    }
+
+    .indicator-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .indicator-panel-top h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .indicator-panel-top span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .indicator-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .indicator-pill {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 10, 17, 0.6);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .indicator-pill:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .indicator-pill strong {
+      display: block;
+      font-family: var(--font-code);
+      font-size: 0.98rem;
+      color: #67e8f9;
+      margin-bottom: 4px;
+    }
+
+    .indicator-pill span {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .trend-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .trend-card {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .trend-card.bull {
+      border-color: rgba(16, 185, 129, 0.3);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.8) 65%);
+    }
+
+    .trend-card.bear {
+      border-color: rgba(244, 63, 94, 0.3);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(15, 23, 42, 0.8) 65%);
+    }
+
+    .trend-card-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+    }
+
+    .trend-card.bull .trend-card-label {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+
+    .trend-card.bear .trend-card-label {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+    }
+
+    .trend-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .trend-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .batch-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .batch-step-card {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .batch-step-card:hover {
+      border-color: rgba(6, 182, 212, 0.35);
+      background: var(--bg-card-hover);
+    }
+
+    .batch-step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-code);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      letter-spacing: 0.04em;
+    }
+
+    .batch-step-card h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .batch-step-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .watchlist-criteria-card {
+      padding: 26px 28px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.08) 50%, rgba(15, 23, 42, 0.88));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .watchlist-criteria-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .watchlist-criteria-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .criteria-code-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .criteria-chip {
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(7, 10, 17, 0.75);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+    }
+
+    .watchlist-cta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .watchlist-cta strong {
+      color: #34d399;
+      font-size: 0.98rem;
+    }
+
+    .watchlist-cta p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
        Quantitative Engine Breakdown (Algorithm Cards)
        ========================================================================== */
     .engine-section {
@@ -757,12 +989,12 @@
         grid-column: span 1;
       }
 
-      .highlight-item:nth-child(4) {
-        grid-column: span 1;
+      .indicator-pills {
+        grid-template-columns: repeat(3, 1fr);
       }
 
-      .highlight-item:nth-child(5) {
-        grid-column: span 2;
+      .batch-flow-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .detail-grid {
@@ -787,10 +1019,17 @@
         grid-template-columns: 1fr;
       }
 
-      .highlight-item,
-      .highlight-item:nth-child(4),
-      .highlight-item:nth-child(5) {
+      .highlight-item {
         grid-column: auto;
+      }
+
+      .indicator-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trend-compare-grid,
+      .batch-flow-grid {
+        grid-template-columns: 1fr;
       }
 
       .steps-container {
@@ -894,7 +1133,7 @@
         복잡한 파이썬 설치나 유료 프로그램 없이, 오직 <strong>Microsoft Excel</strong> 하나로
         <strong>여러 관심종목의 현재가를 한 화면에서 일괄 조회</strong>하고, <strong>종목명 더블클릭으로 5대 주기 차트분석을 자동 실행</strong>합니다.
         네이버·야후·인베스팅에서 10년간 데이터를 수집하여 <strong>일·주·월·분기·연 5대 주기 차트</strong> 및
-        <strong>Z-Score/이격도 기반 목표수익 달성 승률</strong>을 산출하며, AI에 첨부할 데이터까지 원클릭으로 생성하는 <strong>올인원 퀀트 투자 프로그램</strong>입니다.  
+        <strong>Z-Score/이격도 기반 승률 백테스팅</strong>과 <strong>5대 지표 일괄 백테스팅 시스템</strong>을 제공하며, AI에 첨부할 데이터까지 원클릭으로 생성하는 <strong>올인원 퀀트 투자 프로그램</strong>입니다.
       </p>
 
       <div class="dl-btn-group">
@@ -907,7 +1146,7 @@
           </svg>
           다운로드(2026.12.8)
         </a>
-        <p class="stat-box-desc">지인에 한해 제공 (압축암호 필요)</p>
+        <p class="stat-box-desc">지인에 한해 제공 (압축해제암호 필요)</p>
       </div><br>
 
       <!-- Feature Highlight Strip -->
@@ -980,6 +1219,19 @@
             <p>여러 관심종목의 현재가를 한 화면에서 조회하고, 종목명 더블클릭 시 차트분석 자동 실행</p>
           </div>
         </div>
+
+        <div class="highlight-item">
+          <div class="highlight-icon-box" style="background:rgba(59,130,246,0.15); color:#60a5fa;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18"></path>
+              <path d="M7 14l4-4 4 3 5-6"></path>
+            </svg>
+          </div>
+          <div>
+            <h4>일괄 백테스팅 시스템</h4>
+            <p>5대 지표 추세 판별 및 10년간 조건별 상승확률·소요일수·90% 도달 구간 일괄 검증</p>
+          </div>
+        </div>
       </div>
 
       <!-- ====================================================================
@@ -1020,10 +1272,169 @@
             <img src="/img_EQP2.png" alt="Excel Quant Pro 관심종목 일괄 현재가 조회 및 더블클릭 자동 차트분석" title="클릭하면 확대/축소 모달로 볼 수 있습니다" data-zoomable>
           </div>
         </div>
+
+        <!-- 대시보드 3 -->
+        <div class="screenshot-card">
+          <div class="screenshot-card-header">
+            <div class="screenshot-card-meta">
+              <span class="badge badge-cyan">DASHBOARD 03</span>
+              <span class="badge badge-purple" style="font-size:0.75rem;">NEW 일괄 백테스팅 시스템</span>
+            </div>
+            <h3 class="screenshot-card-title">5대 지표 추세 판별 일괄 백테스팅 시스템 &amp; 90% 도달 소요일 비교</h3>
+            <p class="screenshot-card-desc">
+              Z-score·MACD·RSI·Slow STC·DMI 5가지 핵심 지표의 추세를 판별해 여러 종목의 과거 10년 데이터에서
+              <strong>기준일발생, 목표달성률, 달성수익률, 90%소요일, 90%최저률, 상승지표</strong>를 한 번에 산출하고 유망 관찰종목을 강조 표시합니다.
+              표에서 <strong>종목이름을 더블클릭하면 개별 종목의 상세 백테스팅 분석 시트가 즉시 생성</strong>됩니다.
+            </p>
+          </div>
+          <div class="screenshot-wrap">
+            <img src="/img_EQP3.png" alt="Excel Quant Pro 일괄 백테스팅 시스템 대시보드" title="클릭하면 확대/축소 모달로 볼 수 있습니다" data-zoomable>
+          </div>
+        </div>
       </div>
     </div>
 
       </div>
+
+
+
+  <!-- ========================================================================
+       Batch Backtesting System Section
+       ======================================================================== -->
+  <div class="batch-section" id="batch-backtest">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-cyan section-tag">BATCH BACKTESTING SYSTEM</span>
+        <h2 class="section-title">일괄 백테스팅 시스템</h2>
+        <p class="section-desc">
+          감이나 추측이 아닌, 과거 10년 주가 데이터와 5가지 핵심 기술적 지표를 기반으로
+          상승 가능성이 높았던 조건을 일괄 탐색·검증합니다.
+        </p>
+      </div>
+
+      <!-- 5 Core Technical Indicators -->
+      <div class="indicator-panel">
+        <div class="indicator-panel-top">
+          <h3>5가지 핵심 기술적 지표를 활용한 추세 분석</h3>
+          <span>최종일 기준 전일 대비 상승한 지표 수로 상승·하락 추세를 판별합니다.</span>
+        </div>
+        <div class="indicator-pills">
+          <div class="indicator-pill">
+            <strong>Z-score</strong>
+            <span>표준화 위치 지표</span>
+          </div>
+          <div class="indicator-pill">
+            <strong>MACD</strong>
+            <span>추세 모멘텀 지표</span>
+          </div>
+          <div class="indicator-pill">
+            <strong>RSI</strong>
+            <span>상대강도 지수</span>
+          </div>
+          <div class="indicator-pill">
+            <strong>Slow STC</strong>
+            <span>과열·침체 탄력 지표</span>
+          </div>
+          <div class="indicator-pill">
+            <strong>DMI</strong>
+            <span>방향성 추세 지표</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trend-based Condition Search -->
+      <div class="trend-compare-grid">
+        <div class="trend-card bull">
+          <span class="trend-card-label">상승 추세 판별 시</span>
+          <h4>현 지표값 이상 상승했던 기준일 탐색</h4>
+          <p>
+            최종일 기준 전일 대비 상승한 지표 수를 바탕으로 상승 추세로 판별되면,
+            과거 10년간 현재 지표값 <strong>이상</strong>으로 상승했던 모든 기준일을 자동 검출합니다.
+          </p>
+        </div>
+        <div class="trend-card bear">
+          <span class="trend-card-label">하락 추세 판별 시</span>
+          <h4>현 지표값 이하 하락했던 기준일 탐색</h4>
+          <p>
+            하락 추세로 판별된 구간에서는 과거 10년간 현재 지표값 <strong>이하</strong>로
+            하락했던 기준일들을 전수 탐색하여 반등 및 회복 패턴을 검증합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 6-Step Batch Backtesting Procedure -->
+      <div class="batch-flow-grid">
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 01 · 추세 판별</span>
+          <h4>5대 지표 전일 대비 방향 확인</h4>
+          <p>
+            Z-score, MACD, RSI, Slow STC, DMI 5개 추세·방향성 지표 중 최종일 기준 전일 대비 상승한 지표 수로 상승·하락 추세를 판별합니다.
+          </p>
+        </div>
+
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 02 · 기준일 검출</span>
+          <h4>과거 10년간 동일 조건 탐색</h4>
+          <p>
+            판별된 추세 방향에 따라 과거 10년 데이터에서 현재 지표값 이상 상승(또는 이하 하락)했던 기준일들을 빠짐없이 추출합니다.
+          </p>
+        </div>
+
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 03 · 성과 산출</span>
+          <h4>소요기간 및 수익률 계산</h4>
+          <p>
+            추출된 각 기준일로부터 종가 이상으로 상승해 목표 수익률에 도달하기까지의 <strong>소요기간</strong>과 <strong>수익률</strong>을 각각 산출합니다.
+          </p>
+        </div>
+
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 04 · 재집계</span>
+          <h4>소요기간 순별 성과 재집계</h4>
+          <p>
+            기준일별로 산출된 소요기간과 수익률 자료를 소요기간 순으로 재집계하여 기간별 도달 분포를 한눈에 정리합니다.
+          </p>
+        </div>
+
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 05 · 90% 도달 탐색</span>
+          <h4>목표 90% 달성 기간 &amp; 최저수익률</h4>
+          <p>
+            최종 소요기간 누계순으로 <strong>90%에 도래한 기간</strong>을 자동 탐색하고, 해당 구간의 목표 도달 기준일 및 <strong>최저 수익률</strong>을 도출합니다.
+          </p>
+        </div>
+
+        <div class="batch-step-card">
+          <span class="batch-step-num">STEP 06 · 백테스팅 시뮬레이션</span>
+          <h4>조건별 전략 비교 및 검증</h4>
+          <p>
+            백테스팅 시뮬레이션에서 <strong>Z-score·RSI·Slow STC·DMI·등락률(Change)·거래량증가·MACD 연속일수</strong>의 이상/이하 조건을 자유롭게 선택하거나 수기 입력해, 목표달성률·90%달성 소요일수·최저수익률 등 다양한 산출 결과를 비교할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Watchlist Screening Criteria & Strategy Recommendation -->
+      <div class="watchlist-criteria-card">
+        <div class="watchlist-criteria-header">
+          <h3>관찰종목 자동 필터링 기준</h3>
+          <span class="badge badge-emerald">데이터 기반 유망 조건 탐색</span>
+        </div>
+        <div class="criteria-code-bar">
+          <span class="criteria-chip">기준일 &gt; 20</span>
+          <span class="criteria-chip">상승확률 &gt; 95%</span>
+          <span class="criteria-chip">소요일수 &lt; 10</span>
+          <span class="criteria-chip">상승지표 &gt; 0</span>
+        </div>
+        <div class="watchlist-cta">
+          <strong>나만의 투자 조건을 데이터로 검증하세요!</strong>
+          <p>
+            다양한 조건을 조합하고 비교하여 과거 데이터에서 유효했던 투자 전략을 찾아보세요.
+            <br />* 추천: 백테스팅 시트에서 다양한 조건으로 결과를 산출해서 비교해 볼 것
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 
 
 
@@ -1034,7 +1445,7 @@
     <div class="container">
       <div class="section-header">
         <span class="badge badge-purple section-tag">DASHBOARD ARCHITECTURE</span>
-        <h2 class="section-title">시그널 및 승률 백테스팅</h2>
+        <h2 class="section-title">시그널 및 익일 승률 통계</h2>
         <p class="section-desc">
           화면 상단의 통계 지표가 무엇을 의미하는지 실제 수치와 함께 살펴봅니다.<br>
           (예시: 일봉 과거 10년치 2,457거래일 기준)
@@ -1061,7 +1472,7 @@
 
             <div class="stat-box">
               <div class="stat-box-header">
-                <span class="stat-box-title">② Z-Score 기반 과거 10년 확률 백테스트</span>
+                <span class="stat-box-title">② Z-Score 기반 과거 10년 익일 확률 통계</span>
               </div>
               <div class="stat-box-code">
                 승률 49%(1.0%) 177/361(2457) | 저가 -16.2% -0.8% 3.7% | Zscore 0.66 (±0.5) | 고가 -3.3% 1.1% 9.3%
@@ -1076,7 +1487,7 @@
 
             <div class="stat-box">
               <div class="stat-box-header">
-                <span class="stat-box-title">③ 이격도(시가3선) 기반 과거 10년 백테스트</span>
+                <span class="stat-box-title">③ 이격도(시가3선) 기반 과거 10년 익일 확률 통계</span>
               </div>
               <div class="stat-box-code">
                 승률 48%(목표 1.0%) 482/1005(2452) | 저가 -12.1% -1.0% 5.5% | 이격도 0.20 (±0.5) | 고가 -5.4% 1.0% 15.0%
@@ -1088,7 +1499,7 @@
                 * 이격도 = (종가 - 시가3선) / 표준편차
               </p>
             </div>
-            <p class="stat-box-desc">* 일봉, 주봉, 월봉, 분기봉 모두 동일한 방식으로 Z-Score와 이격도 기반 승률 백테스팅을 제공합니다.</p>
+            <p class="stat-box-desc">* 일봉, 주봉, 월봉, 분기봉 모두 동일한 방식으로 Z-Score와 이격도 기반 익일 승률 통계를 제공합니다.</p>
           </div>
 
         </div>
@@ -1238,6 +1649,58 @@
         <p>사용 방법: 상기 두 파일을 AI 입력창에 끌어다 놓거나 첨부 후 엔터를 누르면 검토 결과가 표시됩니다.</p>
       </div>
 
+      <!-- 관심종목 일괄 조회 & 더블클릭 실행 가이드 -->
+      <div class="param-guide-box" style="margin-top: 24px; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04);">
+        <h4 style="color: #34d399;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          관심종목 일괄 현재가 모니터링 &amp; 더블클릭 자동 차트분석 활용법
+        </h4>
+        <div style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+          <p style="margin-bottom: 12px;">
+            사용자 편의성을 위해 <strong>관심종목 일괄 현재가 조회 및 원클릭 차트분석 연동 기능</strong>이 추가되었습니다. (Main2 시트)
+          </p>
+          <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>
+              <strong style="color: var(--text-primary);">다종목 동시 현재가 조회:</strong> 국내 주식(삼성전자, SK하이닉스 등), ETF(KODEX200, TIGER미국나스닥 등), 미국 지수/ETF/종목(S&amp;P500, QQQ, 애플, 엔비디아 등), 가상자산(비트코인, 이더리움) 등 여러 관심종목을 입력 후 <strong>[현재가 실행]</strong> 버튼을 클릭하면 단 수 초 만에 일괄 크롤링되어 최신 현재가, 증감율, 1년 고저가, 과매수/과매도 시그널, Z-Score, RSI, SlowSTC를 한 화면에서 한눈에 비교할 수 있습니다.
+            </li>
+            <li>
+              <strong style="color: var(--text-primary);">종목명 더블클릭 시 차트분석 자동 실행:</strong> 표에서 정밀 분석을 원하는 <strong>종목명을 더블클릭</strong>하면, 종목코드나 소스를 다시 입력할 필요 없이 해당 종목의 10년 시세 데이터 수집 및 <strong>일·주·월·분기·연 5대 주기 차트와 통계적 승률 백테스팅이 자동으로 즉시 실행</strong>됩니다.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 일괄 백테스팅 시트 활용 가이드 -->
+      <div class="param-guide-box" style="margin-top: 24px; border-color: rgba(6, 182, 212, 0.35); background: rgba(6, 182, 212, 0.04);">
+        <h4 style="color: #22d3ee;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"></path>
+            <path d="M7 14l4-4 4 3 5-6"></path>
+          </svg>
+          일괄 백테스팅 시트 활용 가이드
+        </h4>
+        <div style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
+          <p style="margin-bottom: 12px;">
+            <strong style="color: var(--text-primary);">백테스팅 시트</strong>에서 5가지 핵심 기술적 지표(Z-score, MACD, RSI, Slow STC, DMI)를 기준으로 과거 10년간의 상승확률과 소요기간을 일괄 산출할 수 있습니다.
+          </p>
+          <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <li>
+              <strong style="color: var(--text-primary);">추세 판별 및 90% 도달 분석:</strong> 최종일 기준 전일 대비 상승한 지표 수로 상승·하락 추세를 판별한 뒤, 과거 10년간 조건에 부합했던 기준일들의 소요기간·수익률을 재집계하여 누계 90% 도래 기간과 최저수익률을 자동 도출합니다.
+            </li>
+            <li>
+              <strong style="color: var(--text-primary);">관찰종목 필터 &amp; 조건 비교 추천:</strong> <code style="color:#67e8f9; font-family:var(--font-code);">기준일 &gt; 20 &amp; 상승확률 &gt; 95% &amp; 소요일수 &lt; 10 &amp; 상승지표 &gt; 0</code> 조건으로 유망 종목을 선별하고, 백테스팅 시트에서 다양한 조건을 조합·산출하여 비교해 보세요.
+            </li>
+            <li>
+              <strong style="color: var(--text-primary);">종목이름 더블클릭 &amp; 시뮬레이션 조건 비교:</strong> 일괄 백테스팅 결과 표에서 관심 있는 <strong>종목이름을 더블클릭</strong>하면 개별 종목 백테스팅 시트로 연동되며, Z-score·RSI·Slow STC·DMI·등락률·거래량증가·MACD 연속상승/하락일 체크박스와 이상/이하 수치를 조합해 다양한 조건별 시뮬레이션 결과를 비교할 수 있습니다.
+            </li>
+          </ul>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1346,31 +1809,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <!-- 관심종목 일괄 조회 & 더블클릭 실행 가이드 -->
-      <div class="param-guide-box" style="margin-top: 24px; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.04);">
-        <h4 style="color: #34d399;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
-          관심종목 일괄 현재가 모니터링 &amp; 더블클릭 자동 차트분석 활용법
-        </h4>
-        <div style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7;">
-          <p style="margin-bottom: 12px;">
-            사용자 편의성을 위해 <strong>관심종목 일괄 현재가 조회 및 원클릭 차트분석 연동 기능</strong>이 추가되었습니다. (Main2 시트)
-          </p>
-          <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-            <li>
-              <strong style="color: var(--text-primary);">다종목 동시 현재가 조회:</strong> 국내 주식(삼성전자, SK하이닉스 등), ETF(KODEX200, TIGER미국나스닥 등), 미국 지수/ETF/종목(S&P500, QQQ, 애플, 엔비디아 등), 가상자산(비트코인, 이더리움) 등 여러 관심종목을 입력 후 <strong>[현재가 실행]</strong> 버튼을 클릭하면 단 수 초 만에 일괄 크롤링되어 최신 현재가, 증감율, 1년 고저가, 과매수/과매도 시그널, Z-Score, RSI, SlowSTC를 한 화면에서 한눈에 비교할 수 있습니다.
-            </li>
-            <li>
-              <strong style="color: var(--text-primary);">종목명 더블클릭 시 차트분석 자동 실행:</strong> 표에서 정밀 분석을 원하는 <strong>종목명을 더블클릭</strong>하면, 종목코드나 소스를 다시 입력할 필요 없이 해당 종목의 10년 시세 데이터 수집 및 <strong>일·주·월·분기·연 5대 주기 차트와 통계적 승률 백테스팅이 자동으로 즉시 실행</strong>됩니다.
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
