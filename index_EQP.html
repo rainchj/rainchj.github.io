@@ -1892,17 +1892,50 @@
     <div class="breakdown-section" id="breakdown">
     <div class="container">
       <div class="section-header">
-        <span class="badge badge-purple section-tag">DASHBOARD ARCHITECTURE</span>
-        <h2 class="section-title">시그널 및 익일 승률 통계</h2>
+        <span class="badge badge-purple section-tag">SIGNAL DIAGNOSIS &amp; NEXT-BAR STATS</span>
+        <h2 class="section-title">시그널 진단 &amp; 다음 봉 승률·수익률 통계</h2>
         <p class="section-desc">
-          화면 상단의 통계 지표가 무엇을 의미하는지 실제 수치와 함께 살펴봅니다.<br>
-          (예시: 일봉 과거 10년치 2,457거래일 기준)
+          지금 차트가 어떤 상태인지 읽어내는 시그널 진단과, 비슷한 구간이었던 과거 사례를 찾아
+          다음 봉(다음 거래일·다음 주·다음 달 등)의 목표 달성 확률과 예상 수익·낙폭 범위를 보여주는 핵심 분석 기능입니다.
         </p>
+      </div>
+
+      <!-- 1 & 2. 시그널 진단 및 다음 봉 승률·수익률 통계 원리 -->
+      <div class="ai-mode-grid">
+        <div class="ai-mode-card primary">
+          <span class="badge badge-cyan" style="align-self:flex-start;">01 · 시그널 진단</span>
+          <h3>1. 지금 차트에서 무슨 일이 일어나고 있을까?</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+            복잡한 보조지표를 일일이 눈으로 맞추지 않아도, 현재 시점의 과열·침체 여부와 추세 전환 흐름을 한눈에 파악할 수 있도록 정리해 줍니다.
+          </p>
+          <ul>
+            <li><strong>과매수·과매도 및 동시 신호 포착:</strong> 볼린저밴드, RSI, 슬로우 스토캐스틱을 바탕으로 과매수·과매도 상태를 판별하고, 여러 지표에서 동시에 신호가 잡혔는지 함께 알려줍니다.</li>
+            <li><strong>신호 지속 기간 안내:</strong> 현재 신호가 며칠(또는 몇 봉)째 이어지고 있는지 연속 발생 일수를 계산해 단기 신호인지, 누적된 신호인지 구분할 수 있게 돕습니다.</li>
+            <li><strong>추세·패턴·반등 신호 진단:</strong> 볼린저밴드 수평·확대 패턴 및 과열·급등락 주의 구간 포착, 하단밴드 상승·모멘텀 개선·단기 지표 반등이 맞물리는 역추세 반등 신호 점검, 이동평균선 배열과 추세 전환 흐름을 파악합니다.</li>
+            <li><strong>다이버전스(추세 괴리) 탐지:</strong> 가격은 고점이나 저점을 경신하는데 보조지표 흐름이 반대로 움직이는 강세·약세 다이버전스 신호를 잡아내 추세 둔화나 반전 가능성을 살펴볼 수 있게 합니다.</li>
+          </ul>
+        </div>
+
+        <div class="ai-mode-card secondary">
+          <span class="badge badge-purple" style="align-self:flex-start;">02 · 다음 봉 승률·수익률 통계</span>
+          <h3>2. 비슷한 구간에서는 다음 봉이 어땠을까?</h3>
+          <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6;">
+            현재의 이격도나 Z-score(평균 대비 위치)와 비슷한 과거 구간들을 찾아낸 뒤, 그 다음 봉(다음 거래일·기간)에서 실제로 어떤 움직임이 나왔는지 데이터로 보여줍니다.
+          </p>
+          <ul>
+            <li><strong>과거 유사 구간 자동 비교:</strong> 현재 지표 수준과 비슷한 과거 시점들을 골라내어 당시 가격 위치와 비교합니다.</li>
+            <li><strong>다음 봉 목표 달성 승률:</strong> 과거 유사 구간에서 다음 봉 고가가 설정한 목표 수익률 이상에 도달한 비율을 승률로 계산해, 단기 반등·상승 기대감을 수치로 확인할 수 있습니다.</li>
+            <li><strong>다음 봉 고가·저가 수익률 범위 제공:</strong> 다음 봉 기준 최소·평균·최대 수익률(저가 기준 낙폭 및 고가 기준 상승폭)을 함께 제시해, 기대할 수 있는 수익 폭과 감수해야 할 단기 변동성을 균형 있게 판단하도록 돕습니다.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="tf-panel active" id="panel-d">
         <div class="detail-grid">
           <div class="stat-box-container">
+            <p class="stat-box-desc" style="margin-bottom:4px; color:var(--text-primary); font-weight:600;">
+              실제 화면 상단 통계 수치 해석 예시 (일봉 과거 10년치 2,457거래일 기준)
+            </p>
             <div class="stat-box">
               <div class="stat-box-header">
                 <span class="stat-box-title">① 현재 기술적지표 시그널 및 시가3선 분석</span>
@@ -1920,36 +1953,45 @@
 
             <div class="stat-box">
               <div class="stat-box-header">
-                <span class="stat-box-title">② Z-Score 기반 과거 10년 익일 확률 통계</span>
+                <span class="stat-box-title">② Z-Score 기반 과거 10년 다음 봉(익일) 확률 통계</span>
               </div>
               <div class="stat-box-code">
                 승률 49%(1.0%) 177/361(2457) | 저가 -16.2% -0.8% 3.7% | Zscore 0.66 (±0.5) | 고가 -3.3% 1.1% 9.3%
               </div>
               <p class="stat-box-desc">
                 <strong>해석:</strong> 과거 2,457거래일 중 현재 Z-Score(0.66) 기준 상하 ±0.5 범위 내였던 날은 총 <strong>361회</strong> 있었으며,
-                이 중 <strong>177회(49%)</strong>가 익일 <strong>+1.0% 목표 수익률</strong>에 도달했습니다.<br />
-                익일 고가는 평균 +1.1%(최대 +9.3%), 저가는 평균 -0.8%(최대 -16.2%)로 나타나 손익비(Risk/Reward)를 직관적으로 계산할 수 있습니다.<br>
+                이 중 <strong>177회(49%)</strong>가 다음 봉(익일) <strong>+1.0% 목표 수익률</strong>에 도달했습니다.<br />
+                다음 봉 고가는 평균 +1.1%(최대 +9.3%), 저가는 평균 -0.8%(최대 -16.2%)로 나타나 손익비(Risk/Reward)를 직관적으로 계산할 수 있습니다.<br>
                 * Z-Score = (종가 - 이동평균) / 표준편차
               </p>
             </div>
 
             <div class="stat-box">
               <div class="stat-box-header">
-                <span class="stat-box-title">③ 이격도(시가3선) 기반 과거 10년 익일 확률 통계</span>
+                <span class="stat-box-title">③ 이격도(시가3선) 기반 과거 10년 다음 봉(익일) 확률 통계</span>
               </div>
               <div class="stat-box-code">
                 승률 48%(목표 1.0%) 482/1005(2452) | 저가 -12.1% -1.0% 5.5% | 이격도 0.20 (±0.5) | 고가 -5.4% 1.0% 15.0%
               </div>
               <p class="stat-box-desc">
                 <strong>해석:</strong> 과거 2,457거래일 중 현재 이격도(0.20) 기준 상하 ±0.5 범위 내였던 날은 총 <strong>1,005회</strong> 있었으며,
-                이 중 <strong>482회(48%)</strong>가 익일 <strong>+1.0% 목표 수익률</strong>에 도달했습니다.<br />
-                익일 고가는 평균 +1.0%(최대 +15.0%), 저가는 평균 -1.0%(최대 -12.1%)로 나타나 손익비(Risk/Reward)를 직관적으로 계산할 수 있습니다.<br>
+                이 중 <strong>482회(48%)</strong>가 다음 봉(익일) <strong>+1.0% 목표 수익률</strong>에 도달했습니다.<br />
+                다음 봉 고가는 평균 +1.0%(최대 +15.0%), 저가는 평균 -1.0%(최대 -12.1%)로 나타나 손익비(Risk/Reward)를 직관적으로 계산할 수 있습니다.<br>
                 * 이격도 = (종가 - 시가3선) / 표준편차
               </p>
             </div>
-            <p class="stat-box-desc">* 일봉, 주봉, 월봉, 분기봉 모두 동일한 방식으로 Z-Score와 이격도 기반 익일 승률 통계를 제공합니다.</p>
+            <p class="stat-box-desc">* 일봉, 주봉, 월봉, 분기봉 모두 동일한 방식으로 Z-Score와 이격도 기반 다음 봉 승률·수익률 통계를 제공합니다.</p>
           </div>
 
+        </div>
+      </div>
+
+      <div class="watchlist-criteria-card" style="margin-top:24px;">
+        <div class="watchlist-cta" style="border-top:none; padding-top:0;">
+          <strong>한 줄 요약</strong>
+          <p>
+            현재 차트의 과열·추세·다이버전스 신호를 빠르게 읽어내고, 과거 유사 구간 기준 다음 봉 목표 달성 승률과 예상 수익·낙폭 범위를 수치로 확인해 매매 판단의 근거를 더해 줍니다.
+          </p>
         </div>
       </div>
 
